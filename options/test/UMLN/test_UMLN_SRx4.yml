@@ -1,0 +1,84 @@
+# general settings
+name: test_UMLN_SRx4
+model_type: SRModel
+scale: 4
+num_gpu: auto
+manual_seed: 10
+
+
+datasets:
+  test_1:
+    name: Set5
+    type: PairedImageDataset
+    dataroot_gt: ./datasets/Set5/HR
+    dataroot_lq: ./datasets/Set5/LR_bicubic/X4
+    io_backend:
+      type: disk
+
+  test_2:
+    name: Set14
+    type: PairedImageDataset
+    dataroot_gt: ./datasets/Set14/HR
+    dataroot_lq: ./datasets/Set14/LR_bicubic/X4
+    io_backend:
+      type: disk
+
+  test_3:
+    name: B100
+    type: PairedImageDataset
+    dataroot_gt: ./datasets/B100/HR
+    dataroot_lq: ./datasets/B100/LR_bicubic/X4
+    io_backend:
+      type: disk
+
+
+  test_4:
+    name: Urban100
+    type: PairedImageDataset
+    dataroot_gt: ./datasets/Urban100/HR
+    dataroot_lq: ./datasets/Urban100/LR_bicubic/X4
+    io_backend:
+      type: disk
+
+  test_5:
+    name: Manga109
+    type: PairedImageDataset
+    dataroot_gt: ./datasets/Manga109/HR
+    dataroot_lq: ./datasets/Manga109/LR_bicubic/X4
+    io_backend:
+      type: disk
+
+# network structures
+network_g:
+  type: UMLN
+  upscale: 4
+  in_chans: 3
+  embed_dim: 36
+  num_block: 12
+
+
+path:
+  pretrain_network_g: ~
+  strict_load_g: true
+  param_key_g: 'params_ema'
+
+
+# validation settings
+val:
+  save_img: True
+  suffix: ~  # add suffix to saved images, if None, use exp name
+  use_chop: False  # True to save memory, if img too large
+
+
+  metrics:
+    psnr:
+      type: calculate_psnr
+      crop_border: 4
+      test_y_channel: true
+      better: higher  # the higher, the better. Default: higher
+    ssim:
+      type: calculate_ssim
+      crop_border: 4
+      test_y_channel: true
+      better: higher  # the higher, the better. Default: higher
+
